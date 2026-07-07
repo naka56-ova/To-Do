@@ -1,0 +1,14 @@
+<header class="app-header text-center">
+  <h1 class="app-title">
+    <span class="icon">✅</span> Ma To-Do List
+  </h1>
+  <p class="stats-text">
+    @if (taskService.totalCount() === 0) {
+      Aucune tâche pour le moment.
+    } @else if (taskService.pendingCount() === 0) {
+      ✨ Toutes les tâches sont terminées ! Bravo !
+    } @else {
+      <strong>{{ taskService.pendingCount() }}</strong> {{ taskService.pendingCount() > 1 ? 'tâches restantes' : 'tâche restante' }} sur {{ taskService.totalCount() }}
+    }
+  </p>
+</header>

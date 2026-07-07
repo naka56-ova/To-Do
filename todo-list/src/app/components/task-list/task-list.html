@@ -1,0 +1,67 @@
+<div class="task-list-container">
+  <!-- Filter tabs -->
+  <div class="filter-tabs">
+    <button 
+      class="filter-tab-btn" 
+      [class.active]="taskService.filter() === 'all'"
+      (click)="taskService.updateFilter('all')"
+    >
+      Toutes <span class="badge">{{ taskService.totalCount() }}</span>
+    </button>
+    <button 
+      class="filter-tab-btn" 
+      [class.active]="taskService.filter() === 'pending'"
+      (click)="taskService.updateFilter('pending')"
+    >
+      Actives <span class="badge">{{ taskService.pendingCount() }}</span>
+    </button>
+    <button 
+      class="filter-tab-btn" 
+      [class.active]="taskService.filter() === 'completed'"
+      (click)="taskService.updateFilter('completed')"
+    >
+      Terminées <span class="badge">{{ taskService.completedCount() }}</span>
+    </button>
+  </div>
+
+  <!-- Tasks list -->
+  @if (taskService.filteredTasks().length > 0) {
+    <ul class="tasks-ul">
+      @for (task of taskService.filteredTasks(); track task.id) {
+        <li class="task-item" [class.completed]="task.completed">
+          <label class="checkbox-container">
+            <input 
+              type="checkbox" 
+              [checked]="task.completed"
+              (change)="taskService.toggleTask(task.id)"
+            >
+            <span class="checkmark"></span>
+          </label>
+          
+          <span class="task-title">{{ task.title }}</span>
+          
+          <button 
+            class="btn-delete" 
+            (click)="taskService.deleteTask(task.id)"
+            title="Supprimer la tâche"
+          >
+            &times;
+          </button>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="empty-state">
+      <span class="empty-icon">🏖️</span>
+      <p class="empty-text">
+        @if (taskService.filter() === 'all') {
+          Aucune tâche pour le moment. Ajoutez-en une ci-dessus !
+        } @else if (taskService.filter() === 'pending') {
+          Aucune tâche en cours !
+        } @else {
+          Aucune tâche terminée.
+        }
+      </p>
+    </div>
+  }
+</div>

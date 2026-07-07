@@ -1,0 +1,17 @@
+<div class="task-form-container">
+  <form (submit)="$event.preventDefault(); onSubmit(taskInput.value); taskInput.value = ''">
+    <div class="input-group-custom">
+      <input 
+        #taskInput 
+        type="text" 
+        class="form-control-custom" 
+        placeholder="Ajouter une tâche à faire..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="btn-add">
+        <span class="btn-icon">+</span> Ajouter
+      </button>
+    </div>
+  </form>
+</div>
